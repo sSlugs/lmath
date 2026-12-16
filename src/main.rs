@@ -1,3 +1,11 @@
+mod vector;
+
+pub use vector::*;
+
 fn main() {
-    println!("Hello, world!");
+    let vector = vecd![1,1,1];
+
+    for i in 0..vector.len {
+        println!("{}",vector[i]);
+    }
 }
