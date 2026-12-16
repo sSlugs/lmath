@@ -15,10 +15,10 @@ pub struct Vec3 {
 }
 
 pub struct Vec4 {
-    pub x: f32,
-    pub y: f32,
-    pub z: f32,
+    pub r: f32,
     pub i: f32,
+    pub j: f32,
+    pub k: f32,
 }
 
 pub struct VecD {
