@@ -1,21 +1,24 @@
 use super::Vec2;
 use std::ops::{Add, AddAssign, Sub, SubAssign};
 
-// simple useful methods for Vec2
 impl Vec2  {
+    /// Creates new Vec3.
     pub fn new(x:f32,y:f32) -> Self {
         Self {x,y}
     }
 
+    /// Scales Vec3 by scalar.
     pub fn scale(&mut self, n: f32) {
         self.x *= n;
         self.y *= n;
     }
 
+    /// Magnitude of Vec3
     pub fn magnitude(&self) -> f32 {
         (self.x*self.x + self.y*self.y).sqrt()
     }
 
+    /// Creates a new normalized Vec3
     pub fn normalized(&self) -> Self {
         let m = self.magnitude();
         Self {
@@ -24,6 +27,7 @@ impl Vec2  {
         }
     }
 
+    /// Dot product with another Vec3
     pub fn dot(&self, rhs: &Self) -> f32 {
         self.x*rhs.x + self.y*rhs.y 
     }

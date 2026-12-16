@@ -1,12 +1,13 @@
 use super::Vec4;
 use std::ops::{Add, AddAssign, Sub, SubAssign};
 
-// simple useful methods for Vec2
 impl Vec4  {
+    /// Creates new Vec4.
     pub fn new(r:f32,i:f32,j:f32,k:f32) -> Self {
         Self {r,i,j,k}
     }
 
+    /// Scales Vec4 by scalar.
     pub fn scale(&mut self, n: f32) {
         self.r *= n;
         self.i *= n;
@@ -14,10 +15,12 @@ impl Vec4  {
         self.k *= n;
     }
 
+    /// Magnitude of Vec4
     pub fn magnitude(&self) -> f32 {
         (self.r*self.r + self.i*self.i + self.j*self.j + self.k*self.k).sqrt()
     }
 
+    /// Creates a new normalized Vec4
     pub fn normalized(&self) -> Self {
         let m = self.magnitude();
         Self {
@@ -28,6 +31,7 @@ impl Vec4  {
         }
     }
 
+    /// Dot product with another Vec4
     pub fn dot(&self, rhs: &Self) -> f32 {
         self.r*rhs.r + self.i*rhs.i + self.j*rhs.j + self.k*rhs.k
     }
