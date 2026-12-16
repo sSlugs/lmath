@@ -51,15 +51,23 @@ impl VecD  {
             panic!("Error: Tried to compute dot product of VecD with another VecD of different len");
         }
 
-        let mut product = 0.0;
+        let dot: f32 = self.values.iter().zip(rhs.values.iter()).map(|x| x.0*x.1).sum();
 
-        for i in 0..self.len {
-            product += self.values[i]*rhs.values[i];
-        }
-
-        product
+        dot
     }
-}
+
+    /// Prints vector to stdout, useful for debugging
+    pub fn print(&self,letter: char) {
+        print!("{letter}\u{20D7} = (");
+        for i in 0..self.len {
+            print!("{}",self[i]);
+            if i != self.len - 1 {
+                print!(",");
+            }
+        }
+        print!(")");
+    }
+} 
 
 impl Add for VecD {
     type Output = VecD;

@@ -1,11 +1,11 @@
-mod vector;
-
-pub use vector::*;
+use lmath::vector::*;
 
 fn main() {
-    let vector = vecd![1,1,1];
+    let v = vec![2.0,-1.0,2.0,2.0,1.0,0.0,2.0];
+    let v1: VecD = (&v[..]).into();
 
-    for i in 0..vector.len {
-        println!("{}",vector[i]);
-    }
+    let u = vec![1.0,3.0,0.0,-2.0,1.0,4.0,-1.0];
+    let u1: VecD = (&u[..]).into();
+
+    println!("dot: {}",v1.dot(&u1))
 }
