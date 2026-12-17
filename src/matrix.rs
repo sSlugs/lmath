@@ -32,7 +32,7 @@ impl Matrix {
         Self { 
             rows, 
             cols, 
-            values: Vec::with_capacity(rows*cols)
+            values: vec![0.0;rows*cols]
         }
     }
 
